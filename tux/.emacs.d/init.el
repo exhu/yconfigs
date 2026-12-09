@@ -182,3 +182,12 @@
      )))
 
 ;; end of snippets
+
+(unless (package-installed-p 'odin-mode)
+  (package-vc-install "https://github.com/mattt-b/odin-mode"))
+
+(use-package odin-mode
+  :mode ("\\.odin\\'" . odin-mode))
+
+(add-to-list 'eglot-server-programs '(odin-mode . ("ols")))
+(add-hook 'odin-mode-hook 'eglot-ensure)
