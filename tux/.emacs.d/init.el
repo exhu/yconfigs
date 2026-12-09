@@ -191,3 +191,6 @@
 
 (add-to-list 'eglot-server-programs '(odin-mode . ("ols")))
 (add-hook 'odin-mode-hook 'eglot-ensure)
+(add-hook 'odin-mode-hook
+          (lambda ()
+            (setq-local compile-command "odin build -error-pos-style:unix .")))
