@@ -40,9 +40,12 @@
 (add-hook 'd-mode-hook 'eglot-ensure)
 (add-hook 'rust-mode-hook 'eglot-ensure)
 ; make _ (underscore) be part of word
-(add-hook 'c-mode-hook #'(lambda () (modify-syntax-entry ?_ "w")))
-(add-hook 'd-mode-hook #'(lambda () (modify-syntax-entry ?_ "w")))
-(add-hook 'python-mode-hook #'(lambda () (modify-syntax-entry ?_ "w")))
+(setq evil-symbol-word-search t)
+(add-hook 'prog-mode-hook #'(lambda () (modify-syntax-entry ?_ "w")))
+
+;;(add-hook 'c-mode-hook #'(lambda () (modify-syntax-entry ?_ "w")))
+;;(add-hook 'd-mode-hook #'(lambda () (modify-syntax-entry ?_ "w")))
+;;(add-hook 'python-mode-hook #'(lambda () (modify-syntax-entry ?_ "w")))
 
 (require 'eglot)
 (setq project-vc-extra-root-markers '("Cargo.toml" "dub.json" "dub.sdl" "meson.build" "dune-project"))
